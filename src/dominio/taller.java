@@ -1,29 +1,74 @@
 package dominio;
 
+import java.util.Locale;
+import util.Validaciones;
+
 
 public class taller { // en taller meter areatematica
-    private String id;
-    private String nombre;
+    private final String id;
+    private final String nombre;
+    private final areaTaller area;
     private float precioPlaza; // float, Float.isNaN y Float.isInfinite
     private int plazasLibres;
+
+
     
 
-    public taller(String id, String nombre, double precioPlaza, int plazasLibres){
-        if (id == null || id.trim().isEmpty()){
-            throw new IllegalArgumentException("El id es unico y ha de estar relleno");
+    public taller(String id, String nombre, areaTaller area, float precioPlaza, int plazasLibres){
+        Validaciones.cadenaNoVacia(id, "id");
+        Validaciones.cadenaNoVacia(nombre, "nombre");
+        Validaciones.noNulo(area, "area");
+        Validaciones.floatNoNegativo(precioPlaza, "precioPlaza");
+        Validaciones.enteroNoNegativo(plazasLibres, "plazaLibres");
 
-        }
-
-        if (nombre == null || nombre.trim().isEmpty()){
-            throw new IllegalArgumentException("El nombre del taller debe estar relleno");
-        }
-        if (precioPlaza < 0){ // da error no se por que
-            throw new IllegalArgumentException("El precio del taller debe de ser mayor que cero");
-        }
-        if (plazasLibres >= 0){
-            throw new IllegalArgumentException("Las plazas no pueden ser 0");
-        }
-
+        this.id = id.trim();
+        this.nombre = nombre.trim();
+        this.area = area;
+        this.precioPlaza = precioPlaza;
+        this.plazasLibres = plazasLibres;
     }
-  }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public areaTaller getArea() {
+        return area;
+    }
+
+    public float getPrecioPlaza() {
+        return precioPlaza;
+    }
+
+    public void setPlazasLibres(int plazasLibres) {
+        this.plazasLibres = plazasLibres;
+    }
+
+    public void ajustarPlazas(int flag) { // incremeta o decrementa la flag (flag porq no sé como llamarlo) segun si son mas o menos plazas pero sin dejarlas a cero
+        int nuevas = plazasLibres + flag;
+        Validaciones.enteroNoNegativo(nuevas, "plazasLibres");
+        plazasLibres = nuevas;
+    }
+
+    public void actualizarPecio(float nuevoPrecio){ // cambia el precio por plaza, no afecta a las líneas de matricula ya creadas.
+        Validaciones.floatNoNegativo(nuevoPrecio, "precioPlaza");
+        this.precioPlaza = nuevoPrecio;
+    }
+
+    public boolean nombreContiene(String texto){
+        Validaciones.noNulo(texto, "texto");
+        return nombre.toLowerCase(Locale.ROOT).contains(texto.trim().toLowerCase(Locale.ROOT));
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s - %s (%s) %.2f € / %d plazas", id, nombre, area, precioPlaza, plazasLibres); // T1 - yoga (salud) 25,5€ / 10 plazas --- ejemplo de lo que puede devolver.
+    }
+
+
+}
 

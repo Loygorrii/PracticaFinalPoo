@@ -13,7 +13,7 @@ public class Validaciones {
         }
     }
 
-    public static void cadenaNoVacia(String valor String campo){
+    public static void cadenaNoVacia(String valor, String campo){
         noNulo(valor, campo);
         if (valor.trim().isEmpty()) {
             throw new IllegalArgumentException("El campo no puede estar vacio");
