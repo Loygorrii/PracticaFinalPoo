@@ -16,7 +16,7 @@ MAP: se busca por un clave valor, es decir con el dni se encuentra a un estudian
 Arrar list: hay que recorrerlo con condicion para encontrar el estudiante.
 
 
-3.1. Talleres
+3.1. Talleres YA HAY ALGUNAS COSAS HECHAS HAY QUE SEGUIR REVISANDOLO BIEN
 1) Alta de taller: crear taller con id único, nombre, área, precioPlaza ≥ 0 y plazasLibres ≥ 0.
 2) Ajuste de plazas: incrementar/decrementar las plazas libres (nunca se deberá permitir que queden
 negativas).
