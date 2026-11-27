@@ -4,7 +4,7 @@ import java.util.Locale;
 import util.Validaciones;
 
 
-public class taller { // en taller meter areatematica
+public class Taller { // en taller meter areatematica
     private final String id;
     private final String nombre;
     private final areaTaller area;
@@ -14,7 +14,7 @@ public class taller { // en taller meter areatematica
 
     
 
-    public taller(String id, String nombre, areaTaller area, float precioPlaza, int plazasLibres){
+    public Taller(String id, String nombre, areaTaller area, float precioPlaza, int plazasLibres){
         Validaciones.cadenaNoVacia(id, "id");
         Validaciones.cadenaNoVacia(nombre, "nombre");
         Validaciones.noNulo(area, "area");
@@ -49,7 +49,7 @@ public class taller { // en taller meter areatematica
     }
 
     public void ajustarPlazas(int flag) { // incremeta o decrementa la flag (flag porq no sé como llamarlo) segun si son mas o menos plazas pero sin dejarlas a cero
-        int nuevas = plazasLibres + flag;
+        int nuevas = Math.addExact(plazasLibres, flag); // lo anterior: plazasLibres + flag;
         Validaciones.enteroNoNegativo(nuevas, "plazasLibres");
         plazasLibres = nuevas;
     }

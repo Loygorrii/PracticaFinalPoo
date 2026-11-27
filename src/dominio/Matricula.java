@@ -1,0 +1,76 @@
+//Usare un hashmap, ya que el arraylist no funciona como yo quiero, es decir, si hay 3lineas del mismo taller suma las mismas 3 tres veces
+
+package dominio;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import util.Validaciones;
+
+public class Matricula {
+
+    private final Estudiante estudiante;
+    private final float descuento;
+    private final List<LineaMatricula> lineas;
+    private boolean confirmada;
+
+    public Matricula(Estudiante estudiante, float descuento){
+        Validaciones.noNulo(estudiante, "estudiante");
+        Validaciones.floatEnRango(descuento, 0f, 1f, "descuento");
+
+        this.estudiante = estudiante;
+        this.descuento = descuento;
+        this.lineas = new ArrayList<>();
+        this.confirmada = false;
+
+
+    }
+
+    public Estudiante getEstudiante() {
+        return estudiante;
+    }
+
+    public float getDescuento() {
+        return descuento;
+    }
+
+    public boolean isConfirmada() {
+        return confirmada;
+    }
+
+    public List<LineaMatricula> getLineas() {
+        return Collections.unmodifiableList(new ArrayList<>(lineas));
+    }
+
+    public void anadirLinea(Taller taller, int plazas) {
+        if (confirmada) {
+            throw new IllegalStateException("No se pueden añadir líneas a una matrícula confirmada");
+        }
+        lineas.add(new LineaMatricula(taller, plazas)); // la línea valida taller y plazas
+    }
+
+    public void confirmar() {
+        if (confirmada) {
+            throw new IllegalStateException("La matrícula ya está confirmada");
+        }
+        if (lineas.isEmpty()) {
+            throw new IllegalStateException("No se puede confirmar una matrícula sin líneas");
+        }
+
+        // Fase 1: sumar las plazas pedidas por cada taller (puede haber varias líneas del mismo taller)
+        Map<Taller, Integer> plazasPorTaller = new LinkedHashMap<>();
+        for (LineaMatricula linea : lineas) {
+            plazasPorTaller.merge(linea.getTaller(), linea.getPlazas(), Math::addExact);
+        }
+
+        // Fase 1 (cont.): comprobar que hay plazas suficientes en todos
+        for (Map.Entry<Taller, Integer> entrada : plazasPorTaller.entrySet()) {
+            Taller taller = entrada.getKey();
+            if (entrada.getValue() > taller.getPlazasLibres()) {
+                throw new IllegalStateException("No hay plazas suficientes en el taller " + taller.getId()
+                        + " (pedidas " + entrada.getValue() + ", libres " + taller.getPlazasLibres() + ")");
+            }
+        }
+}

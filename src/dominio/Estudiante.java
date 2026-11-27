@@ -2,14 +2,14 @@ package dominio;
 
 import util.Validaciones; // asi metemos las validaciones donde sea sin importar donde
 
-public class estudiante {
+public class Estudiante {
 
     private final String id;
     private final String nombre;
     private final String telefono;
 
 
-    public estudiante(String id, String nombre, String telefono){
+    public Estudiante(String id, String nombre, String telefono){
         Validaciones.cadenaNoVacia(id, "id");
         Validaciones.cadenaNoVacia(nombre, "nombre");
         Validaciones.noNulo(telefono, "telefono"); // texto sin un formato expecifico
