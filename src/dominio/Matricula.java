@@ -74,7 +74,7 @@ public class Matricula {
             }
         }
 
-        // Fase 2: ya sabemos que todo es válido, ahora sí se descuentan
+
         for (Map.Entry<Taller, Integer> entrada : plazasPorTaller.entrySet()) {
             entrada.getKey().ajustarPlazas(-entrada.getValue());
         }
