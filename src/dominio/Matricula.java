@@ -73,4 +73,47 @@ public class Matricula {
                         + " (pedidas " + entrada.getValue() + ", libres " + taller.getPlazasLibres() + ")");
             }
         }
+
+        // Fase 2: ya sabemos que todo es válido, ahora sí se descuentan
+        for (Map.Entry<Taller, Integer> entrada : plazasPorTaller.entrySet()) {
+            entrada.getKey().ajustarPlazas(-entrada.getValue());
+        }
+        confirmada = true;
+    }
+
+    /** Suma de los importes brutos de todas las líneas. */
+    public float getImporteBruto() {
+        float total = 0f;
+        for (LineaMatricula linea : lineas) {
+            total += linea.getImporteBruto();
+        }
+        return total;
+    }
+
+    /** Suma de los importes con descuento de todas las líneas. */
+    public float getImporteConDescuento() {
+        float total = 0f;
+        for (LineaMatricula linea : lineas) {
+            total += linea.getImporteConDescuento(descuento);
+        }
+        return total;
+    }
+
+    /** Útil para la eliminación restringida de talleres (caso de uso 6). */
+    public boolean contieneTaller(Taller taller) {
+        for (LineaMatricula linea : lineas) {
+            if (linea.getTaller().equals(taller)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Matrícula de %s [%s] - %d líneas - bruto %.2f € - con descuento %.2f €",
+                estudiante.getNombre(), confirmada ? "confirmada" : "pendiente",
+                lineas.size(), getImporteBruto(), getImporteConDescuento());
+    }
 }
+

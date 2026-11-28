@@ -34,7 +34,7 @@ public class LineaMatricula {
         return plazas * precioAplicado;
     }
 
-    public float getImporteCondescuento(float descuento) {
+    public float getImporteConDescuento(float descuento) {
         Validaciones.floatEnRango(descuento, 0f, 1f, "descuento");
         return getImporteBruto() * (1-descuento);
     }

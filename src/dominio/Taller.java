@@ -48,6 +48,11 @@ public class Taller { // en taller meter areatematica
         this.plazasLibres = plazasLibres;
     }
 
+
+    public int getPlazasLibres() {
+        return plazasLibres;
+    }
+
     public void ajustarPlazas(int flag) { // incremeta o decrementa la flag (flag porq no sé como llamarlo) segun si son mas o menos plazas pero sin dejarlas a cero
         int nuevas = Math.addExact(plazasLibres, flag); // lo anterior: plazasLibres + flag;
         Validaciones.enteroNoNegativo(nuevas, "plazasLibres");
