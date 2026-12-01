@@ -17,8 +17,8 @@ public class areaTaller {
         return nombre;
     }
 
-    @Override
-    public boolean equals(Object o) {
+    @Override // el override indica que reescribo un metodo heredado de object aqui la hago mia
+    public boolean equals(Object o) { // el equals define cuando los areataller son los mismos.
         if (this == o) {
             return true;
         }
@@ -31,7 +31,7 @@ public class areaTaller {
 
     @Override
     public int hashCode() { // equals y hashcode usan la misma clave normalizada, si no, rompemos el contrato entre ambos y fallarían los map/set.
-        return clave().hashCode();
+        return clave().hashCode(); // hash code decide que valor hace que sean iguales o diferentes.
     }
 
     @Override
@@ -41,7 +41,7 @@ public class areaTaller {
 
     // Forma normalizada usada para comparar sin distinguir mayúsculas
     private String clave() {
-        return nombre.toLowerCase(Locale.ROOT); // localeroot, eivita tener resultados distintos segun el idioma
+        return nombre.toLowerCase(Locale.ROOT); // localeroot, eivita tener resultados distintos segun el idioma, para comparar sin distinguir minusculas de mayusculas
     }
 
 }

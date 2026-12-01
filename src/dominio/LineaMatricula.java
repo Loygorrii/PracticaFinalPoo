@@ -12,13 +12,13 @@ public class LineaMatricula {
         Validaciones.noNulo(taller, "taller");
         Validaciones.enteroMinimo(plazas, 1, "plazas");
 
-        this.taller = taller;
+        this.taller = taller; // this. lo que hace es distinguir el atributo y el parametro con el mismo nombre.
         this.plazas = plazas;
         this.precioAplicado = taller.getPrecioPlaza(); // se captura ahora y no cambia nunca
 
     }
 
-    public Taller getTaller() {
+    public Taller getTaller() { // con los gets capturas la información
         return taller;
     }
 
@@ -34,8 +34,8 @@ public class LineaMatricula {
         return plazas * precioAplicado;
     }
 
-    public float getImporteConDescuento(float descuento) {
-        Validaciones.floatEnRango(descuento, 0f, 1f, "descuento");
-        return getImporteBruto() * (1-descuento);
+    public float getImporteConDescuento(float descuento) { // nos da el importe con descuento
+        Validaciones.floatEnRango(descuento, 0f, 1f, "descuento"); // aqui uso el metodo de las validaciones para comprobar que el descuento cumple las normas.
+        return descuento;
     }
 }

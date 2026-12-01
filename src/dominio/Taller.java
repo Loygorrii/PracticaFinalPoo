@@ -28,7 +28,7 @@ public class Taller { // en taller meter areatematica
         this.plazasLibres = plazasLibres;
     }
 
-    public String getId() {
+    public String getId() { // con los gets capturamos toda la información que nos hace falta.
         return id;
     }
 
@@ -44,7 +44,7 @@ public class Taller { // en taller meter areatematica
         return precioPlaza;
     }
 
-    public void setPlazasLibres(int plazasLibres) {
+    public void setPlazasLibres(int plazasLibres) { // no tiene ningun uso esto, habria que mirarlo bien, para mi tiene sentido pero no sé
         this.plazasLibres = plazasLibres;
     }
 
@@ -64,7 +64,7 @@ public class Taller { // en taller meter areatematica
         this.precioPlaza = nuevoPrecio;
     }
 
-    public boolean nombreContiene(String texto){
+    public boolean nombreContiene(String texto){ // para consultar por nombre, no distingue mayusculas.
         Validaciones.noNulo(texto, "texto");
         return nombre.toLowerCase(Locale.ROOT).contains(texto.trim().toLowerCase(Locale.ROOT));
     }

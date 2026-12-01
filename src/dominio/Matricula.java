@@ -40,11 +40,11 @@ public class Matricula {
         return confirmada;
     }
 
-    public List<LineaMatricula> getLineas() {
+    public List<LineaMatricula> getLineas() { // crea una lista inmutable (de solo lectura) que devuelve una vista de los elementos de lineas
         return Collections.unmodifiableList(new ArrayList<>(lineas));
     }
 
-    public void anadirLinea(Taller taller, int plazas) {
+    public void anadirLinea(Taller taller, int plazas) { // aqui se comprueba que la matricula este ya confirmada para indicar que no se le pueden añadir mas lineas
         if (confirmada) {
             throw new IllegalStateException("No se pueden añadir líneas a una matrícula confirmada");
         }
@@ -52,20 +52,20 @@ public class Matricula {
     }
 
     public void confirmar() {
-        if (confirmada) {
+        if (confirmada) { // aqui se verifica que este ya confirmada
             throw new IllegalStateException("La matrícula ya está confirmada");
         }
-        if (lineas.isEmpty()) {
+        if (lineas.isEmpty()) { // aqui se verifica que no se confirmen matriculas sin lineas.
             throw new IllegalStateException("No se puede confirmar una matrícula sin líneas");
         }
 
-        // Fase 1: sumar las plazas pedidas por cada taller (puede haber varias líneas del mismo taller)
+        // sumar las plazas pedidas por cada taller (puede haber varias líneas del mismo taller)
         Map<Taller, Integer> plazasPorTaller = new LinkedHashMap<>();
         for (LineaMatricula linea : lineas) {
             plazasPorTaller.merge(linea.getTaller(), linea.getPlazas(), Math::addExact);
         }
 
-        // Fase 1 (cont.): comprobar que hay plazas suficientes en todos
+        //  comprobar que hay plazas suficientes en todos
         for (Map.Entry<Taller, Integer> entrada : plazasPorTaller.entrySet()) {
             Taller taller = entrada.getKey();
             if (entrada.getValue() > taller.getPlazasLibres()) {
@@ -81,7 +81,7 @@ public class Matricula {
         confirmada = true;
     }
 
-    /** Suma de los importes brutos de todas las líneas. */
+    // Suma de los importes brutos de todas las líneas.
     public float getImporteBruto() {
         float total = 0f;
         for (LineaMatricula linea : lineas) {
@@ -90,7 +90,7 @@ public class Matricula {
         return total;
     }
 
-    /** Suma de los importes con descuento de todas las líneas. */
+    // Suma de los importes con descuento de todas las líneas.
     public float getImporteConDescuento() {
         float total = 0f;
         for (LineaMatricula linea : lineas) {
@@ -99,7 +99,7 @@ public class Matricula {
         return total;
     }
 
-    /** Útil para la eliminación restringida de talleres (caso de uso 6). */
+    // Útil para la eliminación restringida de talleres
     public boolean contieneTaller(Taller taller) {
         for (LineaMatricula linea : lineas) {
             if (linea.getTaller().equals(taller)) {

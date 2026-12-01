@@ -1,5 +1,7 @@
 package util;
 
+// validaciones para todos los datos, de forma que es universal y en todas las clases se puedenn validar los datos
+
 public class Validaciones {
     private Validaciones() {
     // clase de utilidades, no se instancia
@@ -15,7 +17,7 @@ public class Validaciones {
 
     public static void cadenaNoVacia(String valor, String campo){
         noNulo(valor, campo);
-        if (valor.trim().isEmpty()) {
+        if (valor.trim().isEmpty()) { // el trim isempty, verifica que la cadena de caracteres no esta vacía
             throw new IllegalArgumentException("El campo no puede estar vacio");
 
         }

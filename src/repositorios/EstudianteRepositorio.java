@@ -10,7 +10,7 @@ import java.util.Optional;
 import util.Validaciones;
 
 public class EstudianteRepositorio {
-    private final Map<String, Estudiante> estudiantes = new LinkedHashMap<>();
+    private final Map<String, Estudiante> estudiantes = new LinkedHashMap<>(); // he usado un hashmap y no un array list porq el id es único y no se puede duplicar.
 
     public void anadir(Estudiante estudiante) {
         Validaciones.noNulo(estudiante, "estudiante");

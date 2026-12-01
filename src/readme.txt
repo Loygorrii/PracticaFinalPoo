@@ -11,9 +11,13 @@
 
 hacer un repositorio para cada de una de ellas con una interfaz unica y comun con: añadir, borrar, buscar
 
+hacer una interfaz comun.
+servicio comun para todos los repositorios.
 
 MAP: se busca por un clave valor, es decir con el dni se encuentra a un estudiante.
-Arrar list: hay que recorrerlo con condicion para encontrar el estudiante.
+Array list: hay que recorrerlo con condicion para encontrar el estudiante.
+en el array list se prioriza el orden.
+en el hashmap se prioriza el acceso mediante una clave sin importar el orden
 
 
 3.1. Talleres YA HAY ALGUNAS COSAS HECHAS HAY QUE SEGUIR REVISANDOLO BIEN
