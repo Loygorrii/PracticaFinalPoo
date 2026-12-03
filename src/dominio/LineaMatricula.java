@@ -36,6 +36,6 @@ public class LineaMatricula {
 
     public float getImporteConDescuento(float descuento) { // nos da el importe con descuento
         Validaciones.floatEnRango(descuento, 0f, 1f, "descuento"); // aqui uso el metodo de las validaciones para comprobar que el descuento cumple las normas.
-        return descuento;
+        return getImporteBruto() * (1 - descuento);
     }
 }
