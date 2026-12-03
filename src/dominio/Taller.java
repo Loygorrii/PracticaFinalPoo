@@ -59,7 +59,7 @@ public class Taller { // en taller meter areatematica
         plazasLibres = nuevas;
     }
 
-    public void actualizarPecio(float nuevoPrecio){ // cambia el precio por plaza, no afecta a las líneas de matricula ya creadas.
+    public void actualizarPrecio(float nuevoPrecio){ // cambia el precio por plaza, no afecta a las líneas de matricula ya creadas.
         Validaciones.floatNoNegativo(nuevoPrecio, "precioPlaza");
         this.precioPlaza = nuevoPrecio;
     }

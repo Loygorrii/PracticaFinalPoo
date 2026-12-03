@@ -8,7 +8,7 @@ import java.util.List;
 import util.Validaciones;
 
 
-public class MatriculaRepositorio {
+public class MatriculaRepositorio implements Interfaz<Matricula> {
     private final List<Matricula> matriculas = new ArrayList<>();
 
     public void anadir(Matricula matricula) {
@@ -16,6 +16,7 @@ public class MatriculaRepositorio {
         matriculas.add(matricula);
     }
 
+    @Override
     public List<Matricula> listar() {
         return Collections.unmodifiableList(new ArrayList<>(matriculas));
     }
